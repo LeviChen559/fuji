@@ -39,6 +39,34 @@ export default function Home() {
           >
             Meet the <span style={{ color: "#FF8A5B" }}>Fuji</span>
           </h1>
+
+          {/* Mobile-only image */}
+          <div className="relative flex justify-center md:hidden my-2">
+            <div
+              className="relative w-64 h-64 rounded-full overflow-hidden shadow-2xl"
+              style={{
+                border: "8px solid #FFFFFF",
+                boxShadow: "0 25px 50px #25CED140",
+                background: "#0A2342",
+              }}
+            >
+              <Image
+                src={fuji}
+                alt="Adorable cat looking at the camera"
+                fill
+                className="object-cover object-[center_-10%] scale-150 saturate-150 brightness-110 contrast-110"
+                priority
+              />
+            </div>
+            <div
+              className="absolute -bottom-4 left-1/2 -translate-x-1/2 rounded-2xl px-5 py-2 shadow-lg flex items-center gap-2"
+              style={{ background: "#FFFFFF", border: "1px solid #FF8A5B" }}
+            >
+              <span className="text-xl">🐾</span>
+              <span className="font-semibold" style={{ color: "#333333" }}>Fuji</span>
+            </div>
+          </div>
+
           <p
             className="text-xl leading-relaxed max-w-md line-clamp-4"
             style={{ color: "#333333CC" }}
@@ -71,8 +99,6 @@ export default function Home() {
               our beloved Fuji safe!
             </p>
             <p className="mt-2">
-              {`If you have any information about Fuji's whereabouts, please reach out to us at `}
-              <br/>
               <a
                 href="mailto:levi.cyj@gmail.com"
                 className="hover:underline font-medium"
@@ -97,8 +123,8 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Hero image */}
-        <div className="relative flex justify-center">
+        {/* Hero image — desktop only */}
+        <div className="relative justify-center hidden md:flex">
           <div
             className="relative w-80 h-80 sm:w-96 sm:h-96 rounded-full overflow-hidden shadow-2xl"
             style={{
